@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Expense Intelligence</title>
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 600px;
+      margin: 40px auto;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      padding: 10px;
+      width: 45%;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    pre {
+      background: #222;
+      color: #0f0;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💸 AI Expense Intelligence</h1>
+
+  <div class="box">
+  <h3>Set Monthly Budget</h3>
+  <input id="budget" type="number" placeholder="Enter budget">
+  <button onclick="setBudget()">Set Budget</button>
+</div>
+
+  <div class="box">
+    <h3>Add Expense</h3>
+    <input id="text" placeholder="e.g. Swiggy order">
+    <input id="amount" type="number" placeholder="Amount">
+    <button onclick="addExpense()">Add</button>
+  </div>
+
+  <div class="box">
+    <h3>Insights</h3>
+    <button onclick="getInsights()">Get Insights</button>
+    <pre id="output">No data yet...</pre>
+  </div>
+
+  <script>
+
+    async function setBudget() {
+  const amount = Number(document.getElementById("budget").value);
+
+  await fetch("http://localhost:3000/set-budget", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ amount })
+  });
+
+  alert("Budget Set!");
+}
+    async function addExpense() {
+      const text = document.getElementById("text").value;
+      const amount = Number(document.getElementById("amount").value);
+
+      await fetch("http://localhost:3000/add-expense", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text, amount })
+      });
+
+      alert("Expense Added!");
+    }
+
+    async function getInsights() {
+      const res = await fetch("http://localhost:3000/insights");
+      const data = await res.json();
+
+      document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+
+</body>
+</html>
